@@ -1,66 +1,26 @@
-## Foundry
+# PersonalVault
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Day 1 Foundry drill — a minimal ETH vault built from scratch to practice custom errors, Checks-Effects-Interactions (CEI), access control, deployment scripts, and Foundry testing.
 
-Foundry consists of:
+## Features
+- **ETH Deposits (`deposit()`):** Tracks per-user balances and reverts with a custom error on `0` ETH.
+- **Safe Withdrawals (`withdraw(uint256)`):** Follows the Checks-Effects-Interactions pattern and reverts on insufficient balance or failed ETH transfer.
+- **Access Control:** Owner-only guard (`emergencyWithdrawAll()` / pause toggle).
+- **Test Coverage:** Revert tests, access-control tests, and fuzz testing (`testFuzz_DepositAndWithdraw`).
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
+## Project Structure
+- `src/PersonalVault.sol` — Core vault contract
+- `script/DeployPersonalVault.s.sol` — Deployment script
+- `test/PersonalVaultTest.t.sol` — Unit, revert, access-control, and fuzz tests
 
 ## Usage
 
 ### Build
-
-```shell
-$ forge build
-```
+```bash
+forge build
 
 ### Test
+forge test
 
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+### Verbose Test Output
+forge test -vvvv
