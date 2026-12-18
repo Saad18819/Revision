@@ -8,7 +8,7 @@ contract personalVault{
    error deposit_More(); 
    error withdraw_lessFundExist();
    error not_Owner();
-   error Owner_MoreMoney
+   error Owner_MoreMoney();
 
 address payable public owner;
 address[] public fundersAddList;
@@ -43,7 +43,7 @@ fundersList[msg.sender] -= msg.value;
 }
 
 function onlyOwner(uint256 amnt) public payable{
-    
+
     if(msg.sender != owner ){
 revert not_Owner();
     }
@@ -51,7 +51,7 @@ revert not_Owner();
         revert Owner_MoreMoney();
     }
 
-
+(bool success,) = msg.sender.call{value:address(this).balance}("");
 
 }
 
