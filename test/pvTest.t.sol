@@ -26,6 +26,11 @@ function testDepositError() public{
 }
 
 
+function testDepositMappings() public{
+    vm.prank(user);
+    pv.deposit{value:1 ether}();
+    assertEq(pv.fundersList(user),1 ether);
+}
 
 
 
