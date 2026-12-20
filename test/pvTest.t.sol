@@ -1,7 +1,7 @@
 // SPDX-License-Identifier:MIT
 pragma solidity ^0.8.19;
 
-import {Test} from "forge-std/Test.sol";
+import {Test,console} from "forge-std/Test.sol";
 import {DeployScript} from "../script/DeployScript.s.sol";
 import {personalVault} from "../src/PersonalVault.sol";
 
@@ -40,7 +40,14 @@ function testWithdrawCondn() public{
     pv.withdraw(10 ether);
 }
 
-
+function testWithdrawMapping() public{
+    vm.prank(user);
+    pv.deposit{value:5 ether}();
+    assertEq(pv.fundersList(user), 5 ether);
+    console.log(pv.fundersList(user));
+    pv.withdraw(3 ether);
+    assertEq(pv.fundersList(user),2 ether);
+}
 
 
 }
