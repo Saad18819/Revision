@@ -70,7 +70,7 @@ function testOnlyOwnerSecCond() public{
     pv.deposit{value:5 ether}();
     vm.prank(user2);
     pv.deposit{value:5 ether}();
-   vm.prank(address(this));
+   vm.prank(pv.owner());
    vm.expectRevert();
    pv.onlyOwner(11 ether);
 }
@@ -81,7 +81,7 @@ function testOnlyOwner() public{
     vm.prank(user2);
     pv.deposit{value:5 ether}();
     assertEq(address(pv).balance,10 ether); // dont use address(this).balance coz its the foundry test contract which starts with some default abalnce
-  vm.prank(address(pv));
+  vm.prank(address(pv.owner()));
   pv.onlyOwner(5 ether);
 }
 
