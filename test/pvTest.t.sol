@@ -33,5 +33,14 @@ function testDepositMappings() public{
 }
 
 
+function testWithdrawCondn() public{
+    vm.prank(user);
+    pv.deposit{value:5 ether}();
+    vm.expectRevert();
+    pv.withdraw(10 ether);
+}
+
+
+
 
 }
