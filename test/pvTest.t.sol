@@ -10,11 +10,13 @@ contract testpv is Test{
 DeployScript ds;
 personalVault pv;
 address user = makeAddr("SAAD");
+address user2 = makeAddr("ATIF");
 
 function setUp() external{
     ds = new DeployScript();
     pv = ds.run();
     vm.deal(user , 10 ether);
+     vm.deal(user2 , 10 ether);
 
 }
 
@@ -52,7 +54,26 @@ function testWithdrawMapping() public{
 }
 
 
+function testOnlyOwnerFirstCond() public{
+    vm.prank(user);
+    pv.deposit{value:5 ether}();
+    vm.prank(user2);
+    pv.deposit{value:5 ether}();
+    assertEq(address(pv).balance,10 ether); // dont use address(this).balance coz its the foundry test contract which starts with some default abalnce
+    vm.prank(user);
+    vm.expectRevert();
+    pv.onlyOwner(3 ether);
+}
 
+function testOnlyOwnerSecCond() public{
+    vm.prank(user);
+    pv.deposit{value:5 ether}();
+    vm.prank(user2);
+    pv.deposit{value:5 ether}();
+   vm.prank(address(this));
+   vm.expectRevert();
+   pv.onlyOwner(11 ether);
+}
 
 
 
