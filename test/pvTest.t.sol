@@ -9,12 +9,21 @@ contract testpv is Test{
 
 DeployScript ds;
 personalVault pv;
+address user = makeAddr("SAAD");
 
 function setUp() external{
     ds = new DeployScript();
     pv = ds.run();
+    vm.deal(user , 10 ether);
+
 }
 
+
+function testDepositError() public{
+   vm.prank(user);
+   vm.expectRevert();
+   pv.deposit{value:0 ether}();
+}
 
 
 

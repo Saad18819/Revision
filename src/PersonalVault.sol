@@ -36,7 +36,7 @@ if(amnt > fundersList[msg.sender]){
     revert withdraw_lessFundExist();
 }
 
-fundersList[msg.sender] -= msg.value;
+fundersList[msg.sender] -= amnt;
 
 (bool success,) = msg.sender.call{value:amnt}("");
 
