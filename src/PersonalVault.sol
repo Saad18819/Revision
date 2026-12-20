@@ -30,24 +30,24 @@ fundersList[msg.sender] += msg.value;
 }
 
 
-function withdraw(uint256 amnt) public payable{
+function withdraw(uint256 amnt) public{
 
-if(msg.value > amnt){
+if(amnt > fundersList[msg.sender]){
     revert withdraw_lessFundExist();
 }
 
 fundersList[msg.sender] -= msg.value;
 
-(bool success,) = msg.sender.call{value:msg.value}("");
+(bool success,) = msg.sender.call{value:amnt}("");
 
 }
 
-function onlyOwner(uint256 amnt) public payable{
+function onlyOwner(uint256 amnt) public{
 
     if(msg.sender != owner ){
 revert not_Owner();
     }
-    if(msg.value > address(this).balance){
+    if(amnt > address(this).balance){
         revert Owner_MoreMoney();
     }
 
